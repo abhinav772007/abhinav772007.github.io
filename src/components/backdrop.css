@@ -1,0 +1,154 @@
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background: #06060a;
+}
+
+.backdrop-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(rgba(255, 255, 255, 0.028) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
+  background-size:
+    360px 360px,
+    360px 360px,
+    72px 72px,
+    72px 72px;
+  -webkit-mask-image: radial-gradient(
+    ellipse 92% 64% at 50% 0%,
+    #000 0%,
+    rgba(0, 0, 0, 0.45) 52%,
+    transparent 88%
+  );
+  mask-image: radial-gradient(
+    ellipse 92% 64% at 50% 0%,
+    #000 0%,
+    rgba(0, 0, 0, 0.45) 52%,
+    transparent 88%
+  );
+}
+
+.backdrop-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(90px);
+  will-change: transform;
+}
+
+.backdrop-orb-a {
+  top: -280px;
+  left: calc(50% - 460px);
+  width: 920px;
+  height: 640px;
+  background: radial-gradient(
+    closest-side,
+    rgba(0, 229, 255, 0.24),
+    rgba(0, 229, 255, 0.07) 55%,
+    transparent 76%
+  );
+  animation: backdropDriftA 18s ease-in-out infinite alternate;
+}
+
+.backdrop-orb-b {
+  top: 24vh;
+  left: -260px;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(
+    closest-side,
+    rgba(139, 123, 255, 0.2),
+    rgba(139, 123, 255, 0.06) 55%,
+    transparent 76%
+  );
+  filter: blur(110px);
+  animation: backdropDriftB 24s ease-in-out infinite alternate;
+}
+
+.backdrop-orb-c {
+  top: 52vh;
+  right: -280px;
+  width: 660px;
+  height: 660px;
+  background: radial-gradient(
+    closest-side,
+    rgba(0, 170, 255, 0.14),
+    rgba(139, 123, 255, 0.08) 50%,
+    transparent 75%
+  );
+  filter: blur(120px);
+  animation: backdropDriftC 28s ease-in-out infinite alternate;
+}
+
+.backdrop-noise {
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+  opacity: 0.055;
+  mix-blend-mode: overlay;
+}
+
+.backdrop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 120% 85% at 50% 0%, transparent 55%, rgba(3, 3, 6, 0.5) 100%);
+}
+
+@keyframes backdropDriftA {
+  from {
+    transform: translate3d(-3%, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(3%, 4%, 0) scale(1.08);
+  }
+}
+
+@keyframes backdropDriftB {
+  from {
+    transform: translate3d(0, -3%, 0) scale(1);
+  }
+  to {
+    transform: translate3d(14%, 6%, 0) scale(1.05);
+  }
+}
+
+@keyframes backdropDriftC {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(-12%, -5%, 0) scale(1.08);
+  }
+}
+
+@media (max-width: 720px) {
+  .backdrop-orb {
+    filter: blur(70px);
+  }
+
+  .backdrop-orb-a {
+    top: -220px;
+    left: calc(50% - 320px);
+    width: 640px;
+    height: 470px;
+  }
+
+  .backdrop-orb-b {
+    left: -280px;
+    width: 480px;
+    height: 480px;
+  }
+
+  .backdrop-orb-c {
+    right: -300px;
+    width: 520px;
+    height: 520px;
+  }
+}
